@@ -93,8 +93,7 @@ const CONTACT_STATUS_OPTIONS = [
 
 function App() {
     /* ---------------- Semester ---------------- */
-  const [currentSemester, setCurrentSemester] = useState("2026S");
-  const isValidSemester = isValidSemesterFormat(currentSemester);
+const [currentSemester, setCurrentSemester] = useState("");  const isValidSemester = isValidSemesterFormat(currentSemester);
   const [editingPerson, setEditingPerson] = useState({});
   const verifyTimerRef = useRef(null);
   const verifiedPasswordRef = useRef(
@@ -251,7 +250,12 @@ setAlumni(prev =>
   closePersonEdit(pid, field);
 };
 
-
+  useEffect(() => {
+    fetch(`${API_BASE}/latest_semester`)
+      .then(r => r.json())
+      .then(d => { if (d?.semester) setCurrentSemester(d.semester); })
+      .catch(() => {});
+  }, []);
 
   /* ---------------- Exec password verify ---------------- */
 

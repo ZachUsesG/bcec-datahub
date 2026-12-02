@@ -351,3 +351,13 @@ def update_person(
         raise HTTPException(status_code=500, detail=str(e))
     finally:
         session.close()
+
+
+@router.get('/latest_semester', tags=['members'])
+def latest_semester():
+    session = SessionLocal()
+    try:
+        from db.logic import get_latest_semester
+        return {'semester': get_latest_semester(session)}
+    finally:
+        session.close()

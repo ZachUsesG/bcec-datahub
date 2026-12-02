@@ -68,3 +68,10 @@ def get_external_profiles(session, person_ids):
         .all()
     )
     return {r.Person_id: dict(r._mapping) for r in rows}
+
+def get_latest_semester(session):
+    rows = session.query(Membership.c.start_semester).distinct().all()
+    sems = [r[0] for r in rows if r[0]]
+    def _key(s):
+        return (int(s[:4]), 1 if s[4:].upper() == 'F' else 0)
+    return max(sems, key=_key) if sems else None
