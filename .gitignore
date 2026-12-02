@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Database (NEVER commit these)
+datahub.db
+datahub.db-journal
+datahub.sqbpro
+
+# Frontend
+node_modules/
+build/
+
+# OS
+.DS_Store
+
+!frontend/dist/
+data/

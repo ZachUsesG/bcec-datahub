@@ -1,0 +1,223 @@
+/* App.css (cleaned + aligned grid) */
+
+/* Page layout */
+#root {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.muted {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* Table wrapper */
+.table {
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.table-inner {
+  min-width: 1200px;
+  margin: 0 auto;
+}
+
+/*
+  IMPORTANT: Header and row use the exact same grid definition.
+  This is what guarantees column alignment.
+*/
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns:
+    1.2fr   /* Name */
+    2fr     /* Email */
+    1.5fr   /* LinkedIn */
+    0.8fr   /* Graduated */
+    2fr     /* Roles */
+    2fr     /* Committees */
+    3.5fr   /* Where are they now */
+    1.4fr;  /* Reached out? */
+  column-gap: 1.5rem;
+
+  /* Prevent “looks misaligned” issues */
+  align-items: stretch;            /* consistent cell height behavior */
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+/* Header */
+.table-header {
+  font-weight: 600;
+  border-bottom: 1px solid #444;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Make each header cell behave like a row cell (helps perceived alignment) */
+.table-header > div {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;             /* vertically centers header text */
+}
+
+/* Rows */
+.table-row {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #333;
+}
+
+/* Cells */
+.table-header div,
+.table-row div {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 0;                    /* critical for grid children */
+}
+
+/* Column-specific tweaks */
+.name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.table-header div:nth-child(4),
+.table-row div:nth-child(4) {
+  white-space: nowrap;             /* Graduation semester stays on one line */
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.filter-row.actions {
+  grid-template-columns: 200px auto;
+  align-items: center;
+}
+
+/* Multi-select */
+.multi-select {
+  min-height: 180px;
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  background-color: #111;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+  overflow-y: auto;
+}
+
+.multi-select option {
+  padding: 0.25rem 0.4rem;
+}
+
+/* Exec banner */
+.exec-banner {
+  margin: 1.25rem 0 1.5rem 0;
+  padding: 1.1rem 1.25rem;
+
+  background: rgba(255, 0, 0, 0.12);
+  border: 2px solid rgba(255, 0, 0, 0.6);
+  border-radius: 8px;
+
+  color: #ff4d4d;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+/* Inline edit/display blocks */
+.inline-display,
+.inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tiny {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.25rem;
+  line-height: 1.2;
+}
+
+.tiny.manual {
+  color: #ffb3b3;
+}
+
+/* Inputs inside rows */
+.table-row input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  background: #111;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+
+/* Selects (so they align visually with inputs) */
+.table-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  background: #111;
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 6px;
+}
+
+/* Buttons */
+.inline-display button,
+.inline-edit button {
+  width: fit-content;
+  white-space: nowrap;
+}
+
+/* Internal tag watermark */
+.internal-tag {
+  position: fixed;
+  bottom: 12px;
+  right: 16px;
+
+  font-size: 0.7rem;
+  color: #777;
+  opacity: 0.7;
+
+  pointer-events: none;
+  user-select: none;
+
+  background: rgba(0, 0, 0, 0.35);
+  padding: 4px 8px;
+  border-radius: 6px;
+
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+}
